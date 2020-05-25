@@ -1,0 +1,1 @@
+* [[Google Exposure Notification framework configuration]]

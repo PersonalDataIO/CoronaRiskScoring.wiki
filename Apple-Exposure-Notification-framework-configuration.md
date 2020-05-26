@@ -20,10 +20,10 @@ Though the formula’s range can be up to 4096, the framework limits totalRiskSc
 
 ## API
 - [`ENExposureConfiguration`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration)
-  - `ENExposureConfiguration`.**[`attenuationLevelValues`]**(https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586319-attenuationlevelvalues)
-  - `ENExposureConfiguration`.**[`daysSinceLastExposureLevelValues`]**(https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586320-dayssincelastexposurelevelvalues)
-  - `ENExposureConfiguration`.**[`durationLevelValues`]**(https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586321-durationlevelvalues)
-  - `ENExposureConfiguration`.**[`transmissionRiskLevelValues`]**(https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586323-transmissionrisklevelvalues)
+  - `ENExposureConfiguration`.**[`attenuationLevelValues`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586319-attenuationlevelvalues)**
+  - `ENExposureConfiguration`.**[`daysSinceLastExposureLevelValues`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586320-dayssincelastexposurelevelvalues)**
+  - `ENExposureConfiguration`.**[`durationLevelValues`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586321-durationlevelvalues)**
+  - `ENExposureConfiguration`.**[`transmissionRiskLevelValues`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586323-transmissionrisklevelvalues)**
   - `ENExposureConfiguration`.`metadata`.[`attenuationDurationThresholds`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586322-metadata) (default value is `[50, 70]`)
 - [`ENExposureInfo`](https://developer.apple.com/documentation/exposurenotification/enexposureinfo)
   - `ENExposureInfo`.[`attenuationDurations`](https://developer.apple.com/documentation/exposurenotification/enexposureinfo/3586325-attenuationdurations) An array of durations at certain radio signal attenuations (2 buckets, threshold 50dB)

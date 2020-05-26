@@ -1,0 +1,20 @@
+[Apple Framework API](https://developer.apple.com/documentation/exposurenotification)
+
+[Apple contact-tracing portal](https://www.apple.com/covid19/contacttracing)
+
+All the configuration is done through [ENExposureConfiguration](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration)
+
+![](https://docs-assets.developer.apple.com/published/a4c0b9f602/rendered2x-1589484033.png)
+
+`totalRiskScore = transmissionRiskValue * durationRiskValue * daysSinceLastExposureRiskValue * attenuationRiskValue`
+
+Though the formula’s range can be up to 4096, the framework limits totalRiskScore to the upper limit of `ENRiskScore`, which has a maxium value of 255.
+
+* Transmission Risk: Transmission risk is intended to reflect the status of infection in the affected user and its effect on risk of transmission. The value is based on the affected user’s symptoms, when symptoms first appeared, level of diagnosis verification, or other determination from the app or a health authority.
+* Duration: Cumulative duration of the exposure. The framework measures this value.
+* Days: Days since the exposure incident. The framework measures this value.
+* Attenuation: The attenuation (transmission power - RSSI) can vary during an exposure event. Attenuation values >0 are weighted by the duration at each risk level and averaged for the overall duration. The framework measures and calculates this value.
+
+![](https://docs-assets.developer.apple.com/published/602d0084d1/rendered2x-1589308439.png)
+
+* `metadata`.[`attenuationDurationThresholds`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586322-metadata) (default value is `[50, 70]`)

@@ -5,19 +5,19 @@ The first, **`minimumRiskScore​`** (integer) specifies how strong a calculated
 The `RiskScore​` is calculated as `​attenuationScore​ * ​daysSinceLastExposureScore​ * ​durationScore​ * transmissionRiskScore`
 
 - `attenuationScore` is calculated using
-  - **`attenuationScores`**​, scores (0-8) for attenuation buckets, an array in which you specify how much risk to associate with the Bluetooth attenuation value from an exposure
+  - some **`attenuationScores`​**, scores (0-8) for attenuation buckets, an array in which you specify how much risk to associate with the Bluetooth attenuation value from an exposure
   - `​attenuationWeight` is reserved for future use, a weight to apply to the attenuation score. Must be in the range 0-100
 - `daysSinceLastExposureScore`
-  - **`daysSinceLastExposureScores`​**, an array of scores (0-8) in which you specify how much risk to associate to an exposure based on the number of days since the exposure happened. 
+  - some **`daysSinceLastExposureScores`​**, an array of scores (0-8) in which you specify how much risk to associate to an exposure based on the number of days since the exposure happened. 
   - `daysSinceLastExposureWeight`​ field is reserved for future use
 - `durationScore`
-  - **`durationScores`**​, an array of scores (0-8) in which you specify how much risk to associate with an exposure based on the duration of the exposure. 
+  - some **`durationScores`​**​, an array of scores (0-8) in which you specify how much risk to associate with an exposure based on the duration of the exposure. 
   - `durationWeight`​ field is reserved for future use.
 - `transmissionRiskScore`
-  - **`transmissionRiskScores`**​, an array of custom values (0-8) that specify how much risk to associate with a risk factor you designate. For example, you might associate the Highest Risk value with a user who has recently tested positive,and the Medium Risk for a user who came into contact with a positively-diagnosed person. These would be custom values defined by the app.
+  - some **`transmissionRiskScores`​**, an array of custom values (0-8) that specify how much risk to associate with a risk factor you designate. For example, you might associate the Highest Risk value with a user who has recently tested positive,and the Medium Risk for a user who came into contact with a positively-diagnosed person. These would be custom values defined by the app.
 
 `RiskScore​ = ​attenuationScore​ * ​daysSinceLastExposureScore​ * ​durationScore​ *transmissionRiskScore`
 The ​`RiskScore`​ value ranges from 0-4096.
 
-In addition, for each exposure event it is possible to get an `ExposureSummary`. In particular this includes for each exposure an `attenuationDurations` at three bands, defined using **`durationAtAttenuationThresholds`**​, a two-value array that specifies the low threshold (index 0) and the high threshold (index 1). In each band, an aggregation of duration is performed. 
+In addition, for each exposure event it is possible to get an `ExposureSummary`. In particular this includes for each exposure an `attenuationDurations` at three bands, defined using **`durationAtAttenuationThresholds`​**​, a two-value array that specifies the low threshold (index 0) and the high threshold (index 1). In each band, an aggregation of duration is performed. 
 

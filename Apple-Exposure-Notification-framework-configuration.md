@@ -8,6 +8,8 @@ All the configuration is done through [ENExposureConfiguration](https://develope
 * `ENExposureConfiguration`.**[`durationLevelValues`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586321-durationlevelvalues)**, 
 * `ENExposureConfiguration`.**[`transmissionRiskLevelValues`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586323-transmissionrisklevelvalues)** and 
 * `ENExposureConfiguration`.`metadata`.**[`attenuationDurationThresholds`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586322-metadata)**
+
+(bold below indicates these configuration parameters)
 ### Results
 Results are returned via `ENExposureDetectionSummary` and `ENExposureInfo`. 
 

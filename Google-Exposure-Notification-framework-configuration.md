@@ -1,4 +1,4 @@
-For apps using the Google EN framework, we expect to see according to the [spec](https://www.google.com/covid19/exposurenotifications/) and in particular the [Android API](https://static.googleusercontent.com/media/www.google.com/en//covid19/exposurenotifications/pdfs/Android-Exposure-Notification-API-documentation-v1.3.2.pdf) many parameters configured, all highlighted in **bold** below.
+For apps using the Google EN framework, we expect to see according to the [spec](https://www.google.com/covid19/exposurenotifications/) and in particular the [Android API](https://static.googleusercontent.com/media/www.google.com/en//covid19/exposurenotifications/pdfs/Android-Exposure-Notification-API-documentation-v1.3.2.pdf) many parameters configured on a very regular basis, all highlighted in **bold** below. **Most of these parameters would be passed from the server to the app, not baked into the open sourced app code. **
 
 The first, **`minimumRiskScore​`** (integer) specifies how strong a calculated risk needs to be in order to be recorded, exposure incidents with scores lower than this are simply excluded.
 

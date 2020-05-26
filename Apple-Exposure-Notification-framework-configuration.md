@@ -2,7 +2,12 @@ The [Apple contact-tracing portal](https://www.apple.com/covid19/contacttracing)
 
 ## Operation overview
 ### Configuration
-All the configuration is done through [ENExposureConfiguration](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration), and in particular `ENExposureConfiguration`.**[`attenuationLevelValues`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586319-attenuationlevelvalues)**, `ENExposureConfiguration`.**[`daysSinceLastExposureLevelValues`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586320-dayssincelastexposurelevelvalues)**, `ENExposureConfiguration`.**[`durationLevelValues`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586321-durationlevelvalues)**, `ENExposureConfiguration`.**[`transmissionRiskLevelValues`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586323-transmissionrisklevelvalues)** and `ENExposureConfiguration`.`metadata`.**[`attenuationDurationThresholds`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586322-metadata)**
+All the configuration is done through [ENExposureConfiguration](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration), and in particular:
+* `ENExposureConfiguration`.**[`attenuationLevelValues`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586319-attenuationlevelvalues)**, 
+* `ENExposureConfiguration`.**[`daysSinceLastExposureLevelValues`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586320-dayssincelastexposurelevelvalues)**,
+* `ENExposureConfiguration`.**[`durationLevelValues`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586321-durationlevelvalues)**, 
+* `ENExposureConfiguration`.**[`transmissionRiskLevelValues`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586323-transmissionrisklevelvalues)** and 
+* `ENExposureConfiguration`.`metadata`.**[`attenuationDurationThresholds`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586322-metadata)**
 ### Results
 Results are returned via `ENExposureDetectionSummary` and `ENExposureInfo`. 
 

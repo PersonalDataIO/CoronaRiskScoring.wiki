@@ -16,8 +16,12 @@ Though the formula’s range can be up to 4096, the framework limits totalRiskSc
 * Attenuation: The attenuation (transmission power - RSSI) can vary during an exposure event. Attenuation values >0 are weighted by the duration at each risk level and averaged for the overall duration. The framework measures and calculates this value.
 
 ![](https://docs-assets.developer.apple.com/published/602d0084d1/rendered2x-1589308439.png)
-
-- `metadata`.[`attenuationDurationThresholds`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586322-metadata) (default value is `[50, 70]`)
+- [`ENExposureConfiguration`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration)
+  - `ENExposureConfiguration`.[`attenuationLevelValues`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586319-attenuationlevelvalues)
+  - `ENExposureConfiguration`.[`daysSinceLastExposureLevelValues`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586320-dayssincelastexposurelevelvalues)
+  - `ENExposureConfiguration`.[`durationLevelValues`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586321-durationlevelvalues)
+  - `ENExposureConfiguration`.[`transmissionRiskLevelValues`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586323-transmissionrisklevelvalues)
+  - `ENExposureConfiguration`.`metadata`.[`attenuationDurationThresholds`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586322-metadata) (default value is `[50, 70]`)
 - [`ENExposureInfo`](https://developer.apple.com/documentation/exposurenotification/enexposureinfo)
   - `ENExposureInfo`.[`attenuationDurations`](https://developer.apple.com/documentation/exposurenotification/enexposureinfo/3586325-attenuationdurations) An array of durations at certain radio signal attenuations (2 buckets, threshold 50dB)
   - `ENExposureInfo`.[`attenutationValue`](https://developer.apple.com/documentation/exposurenotification/enexposureinfo/3583712-attenuationvalue) The attenuation (transmission power - RSSI) can vary during an exposure event. _Attenuation values >0 are weighted by the duration at each risk level and averaged for the overall duration._ (this sentence is very confusing, and Google is much less precise on this)

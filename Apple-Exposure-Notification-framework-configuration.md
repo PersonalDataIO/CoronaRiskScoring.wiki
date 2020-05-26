@@ -1,9 +1,9 @@
-[Apple Framework API](https://developer.apple.com/documentation/exposurenotification)
+The [Apple contact-tracing portal](https://www.apple.com/covid19/contacttracing) explains Apple's approach, and in particular its [Apple Framework API](https://developer.apple.com/documentation/exposurenotification).
 
-[Apple contact-tracing portal](https://www.apple.com/covid19/contacttracing)
+All the configuration is done through [ENExposureConfiguration](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration). Results are returned via `ENExposureDetectionSummary` and `ENExposureInfo`. 
 
-All the configuration is done through [ENExposureConfiguration](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration)
-
+## Diagrams
+### Summary of operation
 ![](https://docs-assets.developer.apple.com/published/a4c0b9f602/rendered2x-1589484033.png)
 
 `totalRiskScore = transmissionRiskValue * durationRiskValue * daysSinceLastExposureRiskValue * attenuationRiskValue`
@@ -15,12 +15,15 @@ Though the formula’s range can be up to 4096, the framework limits totalRiskSc
 * Days: Days since the exposure incident. The framework measures this value.
 * Attenuation: The attenuation (transmission power - RSSI) can vary during an exposure event. Attenuation values >0 are weighted by the duration at each risk level and averaged for the overall duration. The framework measures and calculates this value.
 
+### Example
 ![](https://docs-assets.developer.apple.com/published/602d0084d1/rendered2x-1589308439.png)
+
+## API
 - [`ENExposureConfiguration`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration)
-  - `ENExposureConfiguration`.[`attenuationLevelValues`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586319-attenuationlevelvalues)
-  - `ENExposureConfiguration`.[`daysSinceLastExposureLevelValues`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586320-dayssincelastexposurelevelvalues)
-  - `ENExposureConfiguration`.[`durationLevelValues`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586321-durationlevelvalues)
-  - `ENExposureConfiguration`.[`transmissionRiskLevelValues`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586323-transmissionrisklevelvalues)
+  - `ENExposureConfiguration`.**[`attenuationLevelValues`]**(https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586319-attenuationlevelvalues)
+  - `ENExposureConfiguration`.**[`daysSinceLastExposureLevelValues`]**(https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586320-dayssincelastexposurelevelvalues)
+  - `ENExposureConfiguration`.**[`durationLevelValues`]**(https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586321-durationlevelvalues)
+  - `ENExposureConfiguration`.**[`transmissionRiskLevelValues`]**(https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586323-transmissionrisklevelvalues)
   - `ENExposureConfiguration`.`metadata`.[`attenuationDurationThresholds`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586322-metadata) (default value is `[50, 70]`)
 - [`ENExposureInfo`](https://developer.apple.com/documentation/exposurenotification/enexposureinfo)
   - `ENExposureInfo`.[`attenuationDurations`](https://developer.apple.com/documentation/exposurenotification/enexposureinfo/3586325-attenuationdurations) An array of durations at certain radio signal attenuations (2 buckets, threshold 50dB)
@@ -29,3 +32,6 @@ Though the formula’s range can be up to 4096, the framework limits totalRiskSc
 - [`ENExposureDetectionSummary`](https://developer.apple.com/documentation/exposurenotification/enexposuredetectionsummary) 
   - `ENExposureDetectionSummary`.[`attenuationDurations`](https://developer.apple.com/documentation/exposurenotification/enexposuredetectionsummary/3586985-attenuationdurations) (2 buckets, threshold 50dB)
   - `ENExposureDetectionSummary`.`metadata`.[`attenuationDurations`](https://developer.apple.com/documentation/exposurenotification/enexposuredetectionsummary/3586324-metadata) (3 buckets, configurable via two parameters in `metadata`.[`attenuationDurationThresholds`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586322-metadata))
+
+## App-specific
+In addition to this, we need to understand what is done with `ENExposureDetectionSummary` and `ENExposureInfo` results.

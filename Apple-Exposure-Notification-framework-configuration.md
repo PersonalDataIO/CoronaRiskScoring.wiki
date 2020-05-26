@@ -17,4 +17,11 @@ Though the formula’s range can be up to 4096, the framework limits totalRiskSc
 
 ![](https://docs-assets.developer.apple.com/published/602d0084d1/rendered2x-1589308439.png)
 
-* `metadata`.[`attenuationDurationThresholds`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586322-metadata) (default value is `[50, 70]`)
+- `metadata`.[`attenuationDurationThresholds`](https://developer.apple.com/documentation/exposurenotification/enexposureconfiguration/3586322-metadata) (default value is `[50, 70]`)
+- [`ENExposureInfo`](https://developer.apple.com/documentation/exposurenotification/enexposureinfo)
+  - `ENExposureInfo`.[`attenuationDurations`](https://developer.apple.com/documentation/exposurenotification/enexposureinfo/3586325-attenuationdurations) An array of durations at certain radio signal attenuations (2 buckets, threshold 50dB)
+  - `ENExposureInfo`.[`attenutationValue`](https://developer.apple.com/documentation/exposurenotification/enexposureinfo/3583712-attenuationvalue) The attenuation (transmission power - RSSI) can vary during an exposure event. Attenuation values >0 are weighted by the duration at each risk level and averaged for the overall duration.
+  - `ENExposureInfo`.`metadata`.[`attenuationDurations`](https://developer.apple.com/documentation/exposurenotification/enexposureinfo/3586326-metadata) An array that contains the duration, in seconds, at certain attenuations, using an aggregated maximum exposures of 30 minutes. 
+- [`ENExposureDetectionSummary`](https://developer.apple.com/documentation/exposurenotification/enexposuredetectionsummary) 
+  - `ENExposureDetectionSummary`.[`attenuationDurations`](https://developer.apple.com/documentation/exposurenotification/enexposuredetectionsummary/3586985-attenuationdurations)
+  - `ENExposureDetectionSummary`.`metadata`.[`attenuationDurations`](https://developer.apple.com/documentation/exposurenotification/enexposuredetectionsummary/3586324-metadata)
